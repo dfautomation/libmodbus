@@ -19,6 +19,10 @@ target_include_directories(modbus PUBLIC
   "$<INSTALL_INTERFACE:include/${PROJECT_NAME}>"
 )
 
+# src/config.h defines _GNU_SOURCE (for accept4), but modbus-tcp.c includes it only after the system headers.
+# GCC >= 14 (Ubuntu 26.04: 15) makes the resulting implicit declaration of accept4 an error.
+target_compile_definitions(modbus PRIVATE _GNU_SOURCE)
+
 #############
 ## Install ##
 #############
